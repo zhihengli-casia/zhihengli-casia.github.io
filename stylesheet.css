@@ -1,0 +1,86 @@
+@font-face {
+  font-family: Lato;
+  src: url("assets/lato.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Lato;
+  src: url("assets/lato-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lato;
+  src: url("assets/lato-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body {
+  width: min(100%, 52rem);
+  padding: 0 1.25rem;
+  margin: 0 auto;
+  background: white;
+  color: #141414;
+  font: 1rem/1.38 Lato, Verdana, Helvetica, sans-serif;
+}
+a { color: #126ac3; text-decoration: none; }
+a:hover, a:focus-visible { color: #b85500; text-decoration: underline; text-underline-offset: .16em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 400; line-height: 1.2; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.45rem; margin-bottom: 1.4rem; }
+h3 { text-wrap: balance; font-size: 1rem; line-height: 1.32; }
+img { display: block; width: 100%; height: auto; }
+header {
+  display: grid;
+  grid-template-columns: 1fr 30%;
+  gap: 6%;
+  align-items: center;
+  padding-top: 2.75rem;
+}
+.portrait { width: 87%; justify-self: center; }
+.bio p { text-wrap: pretty; margin-top: .85rem; }
+h1, .contact { text-align: center; }
+section { margin-top: 2.5rem; }
+article {
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  break-inside: avoid;
+}
+article + article { margin-top: 2.1rem; }
+article p { margin-top: .18rem; }
+.figure { display: block; cursor: zoom-in; }
+.authors { text-wrap: pretty; }
+.note { color: #505050; font-size: .875rem; }
+.links a { display: inline-block; }
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: .4rem;
+  margin: 3rem 0 2rem;
+  font-size: .875rem;
+  color: #555;
+}
+@media (max-width: 42rem) {
+  body { max-width: 34rem; padding: 0 1.15rem; }
+  header, article { display: flex; flex-direction: column; gap: 1rem; }
+  header { padding-top: 1.75rem; }
+  .portrait { order: -1; width: 8rem; }
+  h1 { font-size: 1.875rem; }
+  section { margin-top: 2rem; }
+  .figure { width: min(83%, 19rem); }
+  article p { margin-top: .4rem; }
+  .links { line-height: 1.9; }
+  footer { flex-direction: column; align-items: center; margin-top: 2rem; }
+}
+@media print {
+  body { font-size: 10pt; }
+  header { padding-top: 0; }
+  section, article + article, footer { margin-top: 1.2rem; }
+  h2 { margin-bottom: 1rem; }
+}
